@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- Makes phones use their real screen width (this line was missing) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#eef5fa" />
+    <!-- Apply the saved light/dark choice before the page shows (prevents a flash) -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("kfm-theme");
+          if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+          document.documentElement.setAttribute("data-theme", t);
+          if (t === "dark") document.querySelector('meta[name="theme-color"]').setAttribute("content", "#0d1a28");
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- 1. Primary SEO Meta Tags -->
+    <title>Kulmiye FM 90.9 | Hoyga Xogta - Garissa's Trusted Radio</title>
+    <meta name="description" content="Kulmiye FM is a regional radio station broadcasting on 90.9 FM from Garissa, Kenya. We provide reliable news, education, and entertainment in Somali, Swahili, English, and Borana." />
+    <meta name="keywords" content="Kulmiye FM, 90.9 FM, Garissa radio, Kenya radio, Somali radio, listen live, Hoyga Xogta, North Eastern Kenya news" />
+    <meta name="author" content="Kulmiye Multimedia Centre Limited" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- 2. Open Graph (For Facebook, WhatsApp, LinkedIn sharing) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Kulmiye FM 90.9 | Hoyga Xogta" />
+    <meta property="og:description" content="Listen live to Garissa's trusted radio station. News, education, and culture for North Eastern Kenya and the Somali diaspora." />
+    <meta property="og:url" content="http://localhost:5173" />
+    <meta property="og:image" content="http://localhost:5173/icon.png" />
+
+    <!-- 3. Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Kulmiye FM 90.9 | Hoyga Xogta" />
+    <meta name="twitter:description" content="Listen live to Garissa's trusted radio station." />
+    <meta name="twitter:image" content="http://localhost:5173/icon.png" />
+
+    <!-- 4. Favicon (Your browser icon) -->
+    <link rel="icon" type="image/png" href="/icon.png" />
+
+    <!-- 5. Fonts are loaded from src/index.css (Bricolage Grotesque + Figtree) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "RadioStation",
+      "name": "Kulmiye FM",
+      "alternateName": "Hoyga Xogta",
+      "url": "http://localhost:5173",
+      "logo": "http://localhost:5173/icon.png",
+      "description": "A regional radio station broadcasting on 90.9 FM from Garissa, Kenya, serving North Eastern Kenya and the Somali-speaking diaspora.",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "North-End Plaza, 2nd Floor, Kismayu Road",
+        "addressLocality": "Garissa",
+        "addressCountry": "KE"
+      },
+      "telephone": "+254720377915",
+      "broadcastFrequency": "90.9 FM",
+      "areaServed": "Kenya, Somalia"
+    }
+    </script>
+
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
