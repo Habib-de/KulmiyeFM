@@ -1,16 +1,48 @@
-# React + Vite
+# Kulmiye FM 90.9 — Garissa
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Official web platform for **Kulmiye FM (90.9 MHz)**, a 24/7 community and commercial radio station based in Garissa, Kenya. Built with React and Tailwind CSS, the site showcases live station information, programming schedules, local news updates, community initiatives, and advertising packages.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **24/7 Broadcast Overview:** Highlights coverage areas, studio facilities, and multilingual programming in **Somali, Swahili, English, and Borana**.
+- **Latest News & Admin Portal:** Public news section (`LatestNews`) paired with a built-in news management view accessible via `#admin-news`.
+- **Programs & Community:** Dedicated sections for daily radio shows, mission/vision, and local community engagement.
+- **Advertising & Contact:** Information for commercial partners, studio contacts, and cookie consent compliance.
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Frontend:** React (Hooks)
+- **Styling:** Tailwind CSS
+- **Routing:** Hash-based view switching (`#admin-news`)
 
-## Expanding the ESLint configuration
+## Getting Started
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com
+   cd kulmiye-fm-website
+   ```
+
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **Run the development server**
+   ```bash
+   npm run dev
+   ```
+
+4. **Build for production**
+   ```bash
+   npm run build
+   ```
+
+## Admin Access
+
+To access the news publishing interface locally or in production, append `#admin-news` to the site URL:
+```text
+http://localhost:5173/#admin-news
+```
+
+
