@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { FaBroadcastTower, FaArrowRight, FaChevronLeft, FaChevronRight } from "react-icons/fa";
+import { FaBroadcastTower, FaArrowRight, FaChevronLeft, FaChevronRight, FaWhatsapp } from "react-icons/fa";
 import useNews from "../hooks/useNews";
 import { formatDate, isRecent } from "../lib/news";
 
@@ -16,6 +16,15 @@ const NewsCard = ({ item, index = 0, reveal = false }) => {
   const [imgFailed, setImgFailed] = useState(false);
   const Wrapper = item.link ? "a" : "article";
   const wrapperProps = item.link ? { href: item.link, target: "_blank", rel: "noopener noreferrer" } : {};
+
+  // ADD THIS FUNCTION HERE
+  const shareOnWhatsApp = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const url = item.link || window.location.href;
+    const text = `*${item.title}*\n\n${item.text || ""}\n\nRead more: ${url}\n\n_Shared from Kulmiye FM 90.9_`;
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
+  };
 
   return (
     <Wrapper
@@ -51,12 +60,25 @@ const NewsCard = ({ item, index = 0, reveal = false }) => {
             {item.text}
           </p>
         )}
-        {item.link && (
-          <span className="mt-2.5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
-            Read more
-            <FaArrowRight className="text-xs group-hover:translate-x-1 transition-transform" />
-          </span>
-        )}
+                <div className="flex items-center justify-between mt-2.5">
+          {item.link ? (
+            <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
+              Read more
+              <FaArrowRight className="text-xs group-hover:translate-x-1 transition-transform" />
+            </span>
+          ) : (
+            <span />
+          )}
+          
+          {/* WhatsApp Share Button */}
+          <button
+            onClick={shareOnWhatsApp}
+            aria-label="Share on WhatsApp"
+            className="relative z-10 w-8 h-8 rounded-full bg-[#25D366]/10 text-[#25D366] grid place-items-center hover:bg-[#25D366] hover:text-white transition-colors"
+          >
+            <FaWhatsapp className="text-sm" />
+          </button>
+        </div>
       </div>
     </Wrapper>
   );

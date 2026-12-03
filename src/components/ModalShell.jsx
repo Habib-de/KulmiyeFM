@@ -22,14 +22,14 @@ const ModalShell = ({ open, onClose, title, children, maxWidth = "max-w-lg" }) =
 
   return (
     <div
-      className="fixed inset-0 z-[80] flex items-end sm:items-center justify-center bg-dark/40 backdrop-blur-sm sm:p-4"
+      className="fixed inset-0 z-[80] flex items-center justify-center bg-dark/40 backdrop-blur-sm p-4"
       onMouseDown={(e) => e.target === e.currentTarget && onClose()}
     >
       <div
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className={`bg-white w-full ${maxWidth} max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 shadow-2xl`}
+        className={`bg-white w-full ${maxWidth} max-h-[92vh] overflow-y-auto rounded-3xl p-5 sm:p-6 shadow-2xl`}
       >
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-xl font-extrabold text-dark">{title}</h2>

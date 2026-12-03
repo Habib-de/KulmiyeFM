@@ -4,6 +4,7 @@ import NewsStrip from "./NewsStrip";
 import OnAirToast from "./OnAirToast";
 import WeatherChip from "./WeatherChip"; // <-- NEW
 import { YOUTUBE_URL } from "../config";
+import PrayerTimes from "./PrayerTimes";
 
 // Paste your live stream link here (e.g. from your streaming host).
 // While it is empty, the big button scrolls to Contact instead.
@@ -65,11 +66,14 @@ const Hero = () => {
             
             {/* --- NEW: WEATHER CHIP --- */}
             <div className="flex justify-center lg:justify-start mb-4 fade-up" style={{ animationDelay: "0.05s" }}>
-              <WeatherChip />
+              <WeatherChip showForecast={false} />
             </div>
             {/* -------------------------- */}
 
-            <NewsStrip />
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2 mb-3">
+              <NewsStrip />
+              <PrayerTimes />
+            </div>
             <h1 className="fade-up font-display font-extrabold text-dark text-5xl sm:text-6xl lg:text-7xl leading-[1.02]" style={{ animationDelay: "0.1s" }}>
               <span className="relative inline-block">
                 Hoyga Xogta

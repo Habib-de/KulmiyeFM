@@ -14,6 +14,9 @@ import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import AdminNews from "./components/AdminNews";
 import CookieConsent from "./components/CookieConsent";   // ← NEW
+import BackToTop from "./components/BackToTop";
+import useDocumentTitle from "./hooks/useDocumentTitle";
+
 
 const topics = [
   "24/7 broadcasting",
@@ -40,6 +43,7 @@ const Marquee = () => (
 );
 
 function App() {
+  useDocumentTitle();
   // Private page: open the site and add #admin-news to the address
   const [hash, setHash] = useState(window.location.hash);
   useEffect(() => {
@@ -65,7 +69,8 @@ function App() {
       <Advertising />
       <Contact />
       <Footer />
-      <CookieConsent />   {/* ← NEW */}
+      <CookieConsent />
+      <BackToTop />   {/* ← NEW */}
     </div>
   );
 }
