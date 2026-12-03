@@ -6,6 +6,13 @@ import ModalShell from "./ModalShell";
 const LAT = -0.453;
 const LON = 39.646;
 
+const HIJRI_MONTHS = [
+  "Muharram", "Safar", "Rabi' al-Awwal", "Rabi' al-Thani",
+  "Jumada I", "Jumada II", "Rajab", "Sha'ban",
+  "Ramadan", "Shawwal", "Dhu al-Qi'dah", "Dhu al-Hijjah"
+];
+
+
 const PrayerTimes = () => {
   const [isOpen, setIsOpen] = useState(false);
 
@@ -23,12 +30,17 @@ const PrayerTimes = () => {
         timeZone: "Africa/Nairobi",
       });
 
-    const hijriDate = new Intl.DateTimeFormat("en-TN-u-ca-islamic", {
+    const parts = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", {
       day: "numeric",
-      month: "long",
+      month: "numeric",
       year: "numeric",
       timeZone: "Africa/Nairobi",
-    }).format(date);
+    }).formatToParts(date);
+
+    const day = parts.find((p) => p.type === "day")?.value;
+    const month = HIJRI_MONTHS[parseInt(parts.find((p) => p.type === "month")?.value, 10) - 1];
+    const year = parts.find((p) => p.type === "year")?.value;
+    const hijriDate = `${month} ${day}, ${year} AH`;
 
     return {
       times: {
